@@ -195,7 +195,8 @@ stands in for "Your faction" wherever the game names a faction from a script, th
 among them. With G.A.M.M.A.'s NPC Loot Claim, a member's kill is yours to loot, as a companion's
 is. With Homestead 1.3.4 or later, Homestead takes your faction for yours: raids on your
 settlements come from its enemies, Homestead saves a member's old faction and never yours, and a
-member never moves on from your camp.
+member never moves on from your camp. TALKER, the AI dialogue mod, names your members' faction too,
+where before it stopped with an error on them.
 
 **What it saves, and removing it.** Two keys in your save: each pair's change from where the game
 started it, and your faction's roster, with your residents' loyalty. No character in a save is ever in your faction: just before
@@ -259,8 +260,9 @@ comes with GAMMA's Brazilian Portuguese pack.
   scoring, `test_map.py` runs the fighting on the PDA map against a stand-in for its spots,
   `test_patch.py` runs your faction's patch and the traders' dialog against a stand-in for the
   actor and their talk, `test_loyalty.py` runs settler loyalty against a stand-in for Homestead's
-  camps, `test_bridges.py` runs your faction's name, members' kills, Homestead's hooks and Tagged
-  Patches against stand-ins for the string table, the loot claim, Homestead and Tagged Patches,
+  camps, `test_bridges.py` runs your faction's name, members' kills, Homestead's hooks, Tagged
+  Patches and TALKER against stand-ins for the string table, the loot claim, Homestead, Tagged
+  Patches and TALKER,
   `test_perks.py` runs the faction perks against stand-ins for the trade callback, Fair Fast Travel,
   the paid companions, Milspec PDA and the radio, and `test_text.py` checks the translated
   tables' build.

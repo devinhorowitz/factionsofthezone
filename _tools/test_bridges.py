@@ -9,7 +9,10 @@ provider (your faction while you lead one, a member's old faction to save), a me
 moving on and no one else, the callback is registered once and only with a Homestead that sends
 it, and a game without Homestead or the loot claim is left alone; Tagged Patches' list of each
 faction's patch, found through two wrappers and past another table, takes your faction's patch, and
-a Tagged Patches whose list isn't there is said and left alone.
+a Tagged Patches whose list isn't there is said and left alone; TALKER, loaded after Factions'
+game start, stops on our members until the first update and then names them (your faction's name,
+or the string while you lead none), and every other faction as it did, one it doesn't know still
+unknown, through one wrapper however often it's hooked, said once; a game without it is left alone.
 
     python test_bridges.py            the real script
     python test_bridges.py MUTANT     a broken copy (see MUTANTS); the run must fail
@@ -52,6 +55,14 @@ MUTANTS = {
                           "        list[fotz_faction.ACTOR_OWN] = fotz_patch.SECTION"),
     "tag_any_table": ('            if n == name and type(v) == "table" then', '            if type(v) == "table" then'),
     "tag_no_wrappers": ("                nested[#nested + 1] = v\n", ""),
+    "talker_any_id": ("        if OWN_IDS[id] then\n            return game.translate_string(id)",
+                      "        if id then\n            return game.translate_string(id)"),
+    "talker_others_named": ("        return original(id, ...)", "        return original(id, ...) or game.translate_string(id)"),
+    "talker_not_leading": ("        if OWN_IDS[id] then\n            return game.translate_string(id)",
+                           "        if OWN_IDS[id] then\n            return name_for(id)"),
+    "talker_at_start": ('    RegisterScriptCallback("actor_on_first_update", hook_talker)\n', "    hook_talker()\n"),
+    "talker_double_wrap": ('    if type(original) ~= "function" or original == talker_wrapper then',
+                           '    if type(original) ~= "function" then'),
 }
 
 WORLD = r"""
@@ -140,6 +151,29 @@ tagged_patches.is_patch = function(obj, sec) return inner(obj, sec) end
 local outer = tagged_patches.is_patch
 tagged_patches.is_patch = function(...) return outer(...) end
 """
+
+# TALKER (danclave's) as its modules have it, each loaded by require, so its globals are _G's:
+# factions.lua's get_faction_name, nil for a faction it doesn't know, and game_adapter.lua's
+# create_character, which logs the name it gets
+TALKER = r"""
+TALKER_CALLS = 0
+local factions = { dolg = { name = "Duty" }, stalker = { name = "stalker" }, killer = { name = "Mercenary" } }
+function get_faction_name(technical_name)
+    TALKER_CALLS = TALKER_CALLS + 1
+    local clean_name = technical_name:gsub("^actor_", "")
+    local faction = factions[clean_name]
+    if faction then
+        return faction.name
+    else
+        return nil
+    end
+end
+function talker_create_character(community)
+    local faction = get_faction_name(community)
+    return "faction: " .. faction
+end
+"""
+TALKER_SETUP = "assert(loadstring([==[" + TALKER + "]==], 'talker'))()"
 
 HOMESTEAD_NEW = "stalker_camp_builder = { active_camps = {}, send_settler_callback = function() end }"
 HOMESTEAD_OLD = "stalker_camp_builder = { active_camps = {} }"
@@ -277,12 +311,44 @@ def tagged(src):
     check(any("wasn't found" in l for l in w.eval("LOG").values()), "no line for a list not found")
 
 
+def talker(src):
+    # no TALKER, or a global by that name that isn't its function: nothing, and no error
+    w = World(src)
+    w.run("CALLBACKS.actor_on_first_update()")
+    check(w.eval("rawget(_G, 'get_faction_name')") is None, "a stand-in appeared")
+    w.run('get_faction_name = "not a function"; CALLBACKS.actor_on_first_update()')
+    check(w.eval("get_faction_name") == "not a function", "a global that isn't TALKER's was wrapped")
+    check(not any("TALKER" in l for l in w.eval("LOG").values()), "a TALKER line without TALKER")
+    # TALKER loads after Factions' game start, as its scripts do
+    w = World(src)
+    w.run(TALKER_SETUP)
+    create = w.eval("function(c) local ok, r = pcall(talker_create_character, c) return ok and r or 'ERROR' end")
+    # the control: before the first update it stops on ours, as it did for kam
+    check(create("fotz_own") == "ERROR", "the stand-in doesn't stop on our faction")
+    w.run("CALLBACKS.actor_on_first_update(); FIRST_WRAP = get_faction_name; CALLBACKS.actor_on_first_update()")
+    # leading none: the string ("Your faction" in the game)
+    got = (create("fotz_own"), create("actor_fotz_own"))
+    check(got == ("faction: T:fotz_own", "faction: T:actor_fotz_own"), "leading none: %s" % (got,))
+    w.run('lead("Wolves")')
+    got = (create("fotz_own"), create("actor_fotz_own"), create("dolg"), create("actor_dolg"))
+    check(got == ("faction: Wolves", "faction: Wolves", "faction: Duty", "faction: Duty"), "leading: %s" % (got,))
+    # every other faction is TALKER's to name: one it doesn't know is still unknown
+    check(w.eval("get_faction_name('zcw_raiders')") is None, "an unknown faction named: %s" % w.eval("get_faction_name('zcw_raiders')"))
+    # hooked twice: one wrapper over TALKER's, TALKER asked once a name, and said once
+    check(w.eval("FIRST_WRAP == get_faction_name"), "wrapped again on the second update")
+    w.run("TALKER_CALLS = 0; get_faction_name('killer')")
+    check(w.eval("TALKER_CALLS") == 1, "TALKER asked %s times for one name" % w.eval("TALKER_CALLS"))
+    lines = [l for l in w.eval("LOG").values() if "TALKER" in l]
+    check(len(lines) == 1, "log: %s" % lines)
+
+
 def run(src):
     names(src)
     loot(src)
     homestead(src)
     tagged(src)
-    return "4 scenarios: names, loot, Homestead, Tagged Patches"
+    talker(src)
+    return "5 scenarios: names, loot, Homestead, Tagged Patches, TALKER"
 
 
 def main():

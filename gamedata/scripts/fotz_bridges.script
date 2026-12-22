@@ -20,11 +20,17 @@ Tagged Patches (Utjan). It writes who a fallen stalker was, and how they died, o
 drop, for the factions in its own list; your faction joins the list, so a fallen member's patch is
 tagged, and with "You join it" yours is your own. The list is a local of its script, reached
 through the functions that use it, as other wrappers may stand in between.
+
+TALKER. It names a stalker's faction with its own get_faction_name, a global that knows only the
+game's factions and gives nil for ours, so it stopped on our members (kam, 2026-12-01). Ours now
+get your faction's name, or "Your faction" while you lead none; every other faction is TALKER's
+to name.
 --]]
 
 local OWN_IDS = { fotz_own = true, actor_fotz_own = true }
 local original_translate = nil
 local registered = false
+local talker_wrapper = nil
 
 local function log(fmt, ...)
     printf("[fotz-bridges] " .. fmt, ...)
@@ -175,10 +181,32 @@ function tag_patches()
     return true
 end
 
+-- TALKER -------------------------------------------------------------------------------------------
+
+-- on the first update, once TALKER has loaded its modules: its get_faction_name, a global of a
+-- module it requires, gets our ids first. Read raw, so the game doesn't look for a script by that
+-- name.
+function hook_talker()
+    local original = rawget(_G, "get_faction_name")
+    if type(original) ~= "function" or original == talker_wrapper then
+        return false
+    end
+    talker_wrapper = function(id, ...)
+        if OWN_IDS[id] then
+            return game.translate_string(id)
+        end
+        return original(id, ...)
+    end
+    _G.get_faction_name = talker_wrapper
+    log("TALKER: your faction's members are named by it")
+    return true
+end
+
 function on_game_start()
     hook_names()
     RegisterScriptCallback("npc_on_death_callback", on_death)
     RegisterScriptCallback("monster_on_death_callback", on_death)
     RegisterScriptCallback("actor_on_first_update", hook_homestead)
     RegisterScriptCallback("actor_on_first_update", tag_patches)
+    RegisterScriptCallback("actor_on_first_update", hook_talker)
 end
