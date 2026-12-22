@@ -9,6 +9,11 @@
   keeps English. It's written without accents, so it reads in any font. A string it doesn't cover
   yet shows in English.
 
+### Fixed
+
+- **TALKER** stopped with "attempt to concatenate local 'faction'" on your faction's members: it
+  knows only the game's factions. It now gets your faction's name for them (reported by kam).
+
 ## 1.1.0 — 2026-11-08
 
 Hooks for other mods, and every place in the news named. Install it over 1.0.0; saves carry on

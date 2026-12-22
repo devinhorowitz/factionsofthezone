@@ -484,6 +484,14 @@ its player twin `actor_fotz_own`, team 37).
   faction's patch joins that table on the first update, found through `is_patch`'s upvalues (and
   any wrapper's, three deep), so a fallen member's patch is tagged, and with "You join it" yours is
   your own.
+- **TALKER** (danclave's AI dialogue mod; checked against its source, not in game). Its
+  `infra/STALKER/factions.lua`, loaded by `require`, makes `get_faction_name` a global of `_G`
+  that names only the factions in its own table and gives nil for the rest; its `game_adapter.lua`
+  then concatenates the nil into a log line and stops on every member of ours (kam, TALKER's
+  thread, 2026-12-01). On the first update, after TALKER's scripts have loaded, it's wrapped once:
+  `fotz_own` and `actor_fotz_own` get `game.translate_string`'s answer (your faction's name, or
+  "Your faction"), anything else goes to TALKER's. TALKER-Live passes the technical name on in that
+  case and never stopped.
 - **Hooks for other mods** (`fotz_api.script`, after 1.0.0): the one script other mods can rely on,
   versioned, its callbacks declared as it loads and each send in its own `pcall`. Callbacks for
   ground taken (every faction's, not only politics' pairs), front shifts, politics events and
