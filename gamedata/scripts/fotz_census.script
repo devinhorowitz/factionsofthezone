@@ -5,7 +5,8 @@ Once a game day, and once after each load, it counts what the alife holds: each 
 and fighters by tier, rank and level, which faction holds each smart terrain, and the relations
 between the factions and toward the player. It only reads. With the log on, each census is one
 JSON line in $app_data_root$\fotz_census.jsonl; each one also gives a summary line in the game's
-log and goes to the listeners (the politics engine).
+log and goes to the listeners (the politics engine). The log starts anew at MAX_BYTES, and the one
+before it is kept beside it, as fotz_census.old.jsonl.
 
 A smart is held by the faction with the most fighters in squads assigned to it that have arrived,
 by the smart's own arrival test (squads on their way don't count). It is contested while squads
@@ -18,6 +19,8 @@ VERSION = "1.2.0"
 FACTIONS = { "stalker", "bandit", "csky", "dolg", "freedom", "killer", "army", "ecolog", "monolith",
              "renegade", "greh", "isg" }
 FILE = "fotz_census.jsonl"
+OLD_FILE = "fotz_census.old.jsonl"
+MAX_BYTES = 5 * 1024 * 1024     -- how big the log grows before a new one is started
 
 CHECK_MS = 5000     -- how often the update looks at the date
 FIRST_MS = 30000    -- the wait after a load before its census
@@ -298,6 +301,31 @@ function path()
     return getFS():update_path("$app_data_root$", FILE)
 end
 
+-- Add a line to the log. Once the log is MAX_BYTES it becomes the old one (OLD_FILE), in the place
+-- of the one before, and a new one is started, so the two never take much more than twice that. The
+-- one before goes only once this one is out of the way: a file another program holds open can't be
+-- moved, and the log then goes on as it is.
+local function append(line)
+    local p, old = path(), getFS():update_path("$app_data_root$", OLD_FILE)
+    local f = assert(io.open(p, "a"))
+    if (f:seek("end") or 0) >= MAX_BYTES then
+        f:close()
+        local ok, err = pcall(function()
+            local aside = p .. ".tmp"
+            os.remove(aside)
+            assert(os.rename(p, aside))
+            os.remove(old)
+            assert(os.rename(aside, old))
+        end)
+        if not ok then
+            printf("! [fotz-census] the log is full, and could not be put aside: %s", tostring(err))
+        end
+        f = assert(io.open(p, "a"))
+    end
+    f:write(line, "\n")
+    f:close()
+end
+
 local function summary(c)
     local squads, fighters = 0, 0
     for _, e in pairs(c.factions) do
@@ -324,9 +352,7 @@ function run(cause)
         -- the line, never the day's census for the listeners
         if enabled() then
             local ok2, err2 = pcall(function()
-                local f = assert(io.open(path(), "a"))
-                f:write(to_json(c), "\n")
-                f:close()
+                append(to_json(c))
             end)
             if not ok2 then
                 printf("! [fotz-census] the log: %s", tostring(err2))

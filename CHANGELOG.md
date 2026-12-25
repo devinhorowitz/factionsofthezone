@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **The census log no longer grows forever.** At 5 MB, `fotz_census.jsonl` becomes
+  `fotz_census.old.jsonl` and a new one is started, so the two take about 10 MB at most. A log
+  that is bigger than that already is kept whole as the old one, until the new one is full too;
+  copy it somewhere else first if you want it for good.
+
 ## 1.2.0 — 2026-12-25
 
 Brazilian Portuguese, and TALKER with a faction of your own. Install it over 1.1.0; saves carry on

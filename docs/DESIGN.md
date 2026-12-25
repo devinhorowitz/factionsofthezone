@@ -101,7 +101,8 @@ Seen on this install, or read in source and marked so.
 ## 1. The census (0.1.0)
 
 Once a game day, and once after each load, it counts what the alife holds and writes one JSON
-line to `fotz_census.jsonl` in the game's appdata folder. It only reads.
+line to `fotz_census.jsonl` in the game's appdata folder. It only reads. At 5 MB (`MAX_BYTES`) the
+log is put aside as `fotz_census.old.jsonl`, over the one before, and a new one is started.
 
 - Each faction's squads and fighters, by tier (the squad section's novice/advanced/veteran), by
   rank and by level, and its story squads.
