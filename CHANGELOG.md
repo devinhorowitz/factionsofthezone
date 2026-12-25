@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 — 2026-12-25
+
+Brazilian Portuguese, and TALKER with a faction of your own. Install it over 1.1.0; saves carry on
+as they are.
 
 ### Added
 
