@@ -25,8 +25,10 @@ squads spawning with a chance to meet. The world gradually reflects your choices
 is small, earned and gradual; every benefit has a cost in the same currency (perks bring your
 footprint, section 9); and everything comes from the game's own systems, nudged, never replaced.
 
-This is a plan, not a manual. What exists today is the census (0.1.0), the politics engine
-(0.2.0) and the first part of your own faction (0.3.0).
+This is the design, not a manual (that's the [README](../README.md)). "Your faction" and the
+numbered sections 1 to 4 and 7 to 9 describe what's built, with the version it came in, except
+where they say it's a plan or still to come. Section 5 mixes what's built with ideas for each
+partner, and "Later" is all ideas.
 
 ## Decisions (2026-10-31)
 
@@ -39,11 +41,10 @@ This is a plan, not a manual. What exists today is the census (0.1.0), the polit
 - **Homestead is an optional partner.** Everything works without it. With it, Factions reads its
   outposts and settlers, and changes Homestead only through public hooks.
 - **Faithful caps.** The base game's fixed factions and lore pairs stay fixed, every other pair
-  has caps, and MCM can loosen them.
-- **The player's own faction comes next,** ahead of the territory steer: it's why the mod exists.
-  It is one faction among many, of the player's making, competing for members (see "Later" for
-  the full idea). Whether it is a declared engine community or a script-only allegiance is being
-  settled by a prototype.
+  has caps, set in the config (`[caps]` in `plugins\fotz_politics.ltx`).
+- **The player's own faction came next,** ahead of the territory steer: it's why the mod exists.
+  It is one faction among many, of the player's making, competing for members. A prototype
+  settled that it's a declared engine community, not a script-only allegiance (see "Your faction").
 
 ## Engine facts it rests on
 
@@ -191,11 +192,13 @@ its player twin `actor_fotz_own`, team 37).
   start by a tenth a day, except in a war, which only a truce ends. Changed relations stay inside
   ±4750, since the base game's `change_faction_relations` resets a pair at ±5000 to 0 half the
   time.
-- **Events.** A war when a pair crosses -1000, an alliance at 1000; each is dated, with a cause
-  (the biggest of recent kills, ground and fronts, and where) and a voice (the side that bled
-  most). A war ends in a truce once the pair has two quiet days, or after two weeks; the truce
-  holds the line above -1000 for five days and halves new grievances (after DFRC's ceasefires that
-  wait for the fighting to stop). An alliance lapses when nothing holds it up.
+- **Events.** A war when a pair crosses -1000, an alliance at 1000; each is dated. A war has a
+  cause, the biggest of recent kills, ground, fronts, your members' settling (section 9) and other
+  mods' grievances (section 5), with where it happened, and a voice, the side that bled most (for
+  settling, the side whose ground it is). A war ends in a truce once the pair has two quiet days,
+  or after two weeks; the truce holds the line above -1000 for five days and halves new grievances
+  (after DFRC's ceasefires that wait for the fighting to stop). An alliance lapses when nothing
+  holds it up.
 - **What's saved:** `m_data.fotz`, keyed by faction and smart names: each pair's drift from where
   the game started it, the pressure waiting, the events in force, recent grievances and a history
   of the last 50 events, and each cell's last value and the drift it carried. Relations are rebuilt
@@ -367,6 +370,7 @@ its player twin `actor_fotz_own`, team 37).
     it the page has its tab; with it, the tile, unless MCM's "Its own PDA tab" (there only with
     MAC) asks for the tab (`fotz_tab.wants_tab`, `sync`, as Arsenal and Seasons do). The key works
     either way.
+
   What it shows, all built as text by `fotz_tab.page()`, in words. The numbers are the PDA's
   own Relations tab's, and a button on the page goes there (`fotz_tab.to_relations`; from the
   PDA only: flat, there's no PDA to switch). The 2026-11-01 play test found the page's numbers
@@ -409,6 +413,7 @@ its player twin `actor_fotz_own`, team 37).
     ones), events ended, a line in the log, and it can't be undone. It acts only in a loaded game;
     set from the main menu, the next load clears it without resetting. It left the page on the
     user's word (2026-11-07).
+
   Still to come: Clear Sky's per-side strength as a bar. The vanilla Relations tab stays.
 - **Your faction's patch** (`fotz_patch.script`, `mod_system_fotz_patch.ltx`): `fotz_own_patch`,
   a child of the game's `csky_patch`, named for your faction's community so the base game's
@@ -439,23 +444,25 @@ its player twin `actor_fotz_own`, team 37).
 - **Art by reference only.** The tab points at textures the game already has: the faction icon
   atlas (`ui_mm_faction_<faction>`, 64 px, with inactive variants), leader portraits and the news
   icons. HD packs that replace them (HD Faction Patches, BBFI) show through, and Factions ships no
-  art of others: almost no art addon on ModDB grants reuse. The one picture it ships is its own:
-  the MAC tile, a banner drawn in code (`_tools/make_tile.py`). A tile borrowing the faction icon
+  art of others: almost no art addon on ModDB grants reuse. The pictures it ships are its own,
+  drawn in code: the MAC tile, a banner (`_tools/make_tile.py`), and your faction's placeholder
+  patch and the page's lines (`_tools/make_art.py`). A tile borrowing the faction icon
   atlas would break under HD Faction Patches, which moves every icon in it.
-- **News in the factions' own voices,** signed with portraits, on the PDA only; the player plays
-  nearly HUD-less. MCM sets how much. Never an internal id ("dolg", "killer") in a message.
+- **News in the factions' own voices,** signed with the faction's name and its news icon, on the
+  PDA only; the player plays nearly HUD-less. MCM sets how much. Never an internal id ("dolg",
+  "killer") in a message.
 - English and Russian, and Brazilian Portuguese by cuph0332. Russian is kept whole with every
   release; a Portuguese string not yet translated shows in English.
 
 ## 5. Partners
 
-- **Homestead** (optional): rival outposts drawn from real strength and territory instead of
-  fixed level lists, couriers and turf wars feeding the politics engine, and raids that follow
-  the war. What a moving world breaks there (campmates forced friendly every 10 s, cached settler
-  factions, turrets that follow the player's relations) is fixed through hooks we ask Homestead's
-  author for, not by wrapping its file-local tables. Issue #378's follow-up asks for three:
-  callbacks for settler events, a supported way to change a settler's community, and the
-  prosperity data on the settler record. Since 501f2fe its outposts change hands on their own
+- **Homestead** (optional): rival outposts drawn from real strength and territory instead of fixed
+  level lists, couriers and turf wars feeding the politics engine, and raids that follow the war.
+  What a moving world breaks there (campmates forced friendly every 10 s, cached settler factions,
+  turrets that follow the player's relations) is fixed through hooks we ask Homestead's author for,
+  not by wrapping its file-local tables. Issue #378's follow-up asks for three: callbacks for
+  settler events (built since: #391, below), a supported way to change a settler's community, and
+  the prosperity data on the settler record. Since 501f2fe its outposts change hands on their own
   (with a 6-hour cooldown), and wiping a hostile garrison brings a retaliation camp 2 to 4 hours
   later; the census sees both as ground taken.
 - **Homestead's custom factions.** Its author has said a coming update brings custom factions with
@@ -562,9 +569,9 @@ With Homestead only, while you lead a faction, unless MCM's "Residents can join"
   wars), +1 per sworn member in the camp, up to 3.
 - **Events,** on each look (every 10 s): +10 a promotion step; +3 a weapon bought (`bought_tier`
   rising: Homestead clears it on re-creation, and it rises again with the next purchase); +2 an
-  expedition back; -4 a campmate killed (a traveller between camps has no campmates). A raid beaten off is +6, +10 for its guards, when the
-  raid's squad is gone or empty. Homestead also drops a raid, raiders alive, when you leave the
-  level: that one doesn't count.
+  expedition back; -4 a campmate killed (a traveller between camps has no campmates). A raid beaten
+  off is +6, +10 for its guards, when the raid's squad is gone or empty. Homestead also drops a
+  raid, raiders alive, when you leave the level: that one doesn't count.
 - **Homestead's callbacks** (#391, 1.3.4 and later): `homestead_on_settler_promoted`,
   `homestead_on_expedition_returned` and `homestead_on_raid_defended` count as Homestead sends
   them, so a raid begun and beaten between two looks counts too. Each brings the entry up to the
@@ -798,12 +805,16 @@ strongest near the members, so settlements all over the Zone pay (the user, the 
   or standing down, it sets the starts back.
 - **0.3.0 adds `m_data.fotz_faction`:** your faction's name, the faction you came from, its
   founding relations, and its members (id, old faction, name, profile). No object in the save is
-  ever in your faction (see "Your faction").
+  ever in your faction (see "Your faction"). Since 0.5.0 the record also holds your residents'
+  loyalty (section 7).
+- **0.5.0 adds `m_data.fotz_outposts`:** the ceasefires with beaten outposts (section 8).
 - **Uninstalling:** the keys are ignored, relations return to the configs at the next load, every
   member and you are in your old factions, and goodwill the player earned stays. Squads the steer
-  moved (from 0.4.0) stay where they went; nothing else in the alife is changed.
-- The base game's `drx_df_*` pstor keys belong to its dynamic relations; Factions never writes
-  them.
+  moved (from 0.4.0) stay where they went. Your faction's patches are items, so MCM's "Remove your
+  faction's patches" has to take them out first (section 4). Nothing else in the alife is changed.
+- The base game's `drx_df_*` pstor keys are its own store of saved relations. Factions writes to
+  one only before a save, to put back the start of a cell whose copy holds Factions' own value
+  (section 2).
 
 ## Compatibility to watch
 
@@ -817,7 +828,7 @@ strongest near the members, so settlements all over the Zone pay (the user, the 
 - **Mods that assume relations stand still.** When Warfare flipped relations, AlifePlus sent ISG
   squads to restock at a now-hostile Clear Sky base (its #7, reported by Warfare Alife Overhaul's
   author; fixed in 357d5e3 along with three more causes). Factions' wars do the same, so test them
-  with AlifePlus on before 1.0.
+  with AlifePlus on.
 - **PDA:** Show All Faction Relations patches the Relations tab; DFRC and DNM Fixes (on in
   G.A.M.M.A.) patch `dynamic_news_manager`, PDA Message Core reorders news, and AlifePlus holds
   lines. News goes through the helpers, rate-limited.
@@ -841,12 +852,12 @@ strongest near the members, so settlements all over the Zone pay (the user, the 
   - Leading from your old faction ("You join it" off, the default since 2026-10-31) avoids all of
     these. A story change of your
     faction (`set_actor_true_community`) keeps your members' attitude to you as at founding.
-- **Your members, as G.A.M.M.A. sees them:** their bodies get no faction loot, patch or PDA, and
-  the news names them with this mod's own strings. Mods that save a member's faction get the old
-  one in its place (`PARTNERS`): Homestead's camps, and Fair Autocomplete's kill records (it
-  checks a death's faction against relations, a fatal error once ours is undeclared).
-  Nothing else in G.A.M.M.A. copies the player's faction onto an NPC, and nothing writes the
-  disguise system's `default_faction` from the player's current faction.
+- **Your members, as G.A.M.M.A. sees them:** their bodies get no faction loot or PDA, the patch
+  they drop is this mod's own, and the news names them with this mod's own strings. Mods that save
+  a member's faction get the old one in its place (`PARTNERS`): Homestead's camps, and Fair
+  Autocomplete's kill records (it checks a death's faction against relations, a fatal error once
+  ours is undeclared). Nothing else in G.A.M.M.A. copies the player's faction onto an NPC, and
+  nothing writes the disguise system's `default_faction` from the player's current faction.
 - **Performance:** daily work only, nothing per frame. The census reports its own cost.
 
 ## What players ask for
@@ -864,7 +875,7 @@ by how many different people raised each. They shape the plan:
   census should track each faction's share of held smarts; expansion should cost something.
   These two pull against the first, so pacing, caps and fading stay central.
 - **A faction or base of one's own (about 9)** and **ground you can see change hands, bases
-  included (about 8):** the player's faction (later) and the territory steer (0.4.0).
+  included (about 8):** the player's faction (0.3.0) and the territory steer (0.4.0).
 - **Neutral hubs and peace zones (about 8):** the Bar, the Skadovsk, Yanov. This leans the open
   question about hubs toward sparing them.
 - **Deeds, not only kills, move politics (about 8):** tasks done for a faction, rescues. DFRC's
@@ -890,8 +901,8 @@ From the Homestead thread on Discord (June to October 2026), asks that land on F
 **What failed in other faction mods, and Factions' answer:**
 
 - Spawn bloat (hundreds of squads stacked on one smart): Factions spawns nothing.
-- Saves bricked during play or after removal: one versioned key, relations rebuilt on load, and
-  an uninstall leaves only the key behind.
+- Saves bricked during play or after removal: versioned keys, relations rebuilt on load, and
+  an uninstall leaves only the keys behind.
 - Chaos (peace mid-firefight, mutant kills souring relations, everything at war): kills count only
   between two human factions, changes are paced, and the lore pairs never move.
 - Story breakage (leaders and traders gone, quest targets killed): Factions never removes or kills
@@ -902,14 +913,15 @@ From the Homestead thread on Discord (June to October 2026), asks that land on F
 
 ## Milestones
 
+The first eight are built.
+
 1. **0.1.0, the census.** Read-only; learn the world.
-2. **0.2.0, the politics engine.** Events, relations rebuilt on load, news. (Built.)
-3. **0.3.0, your faction** (founding, companions, disbanding and save safety built). Found it (a name and an emblem), with a Homestead settlement as its
-   base; residents who may join as their loyalty grows, and members who may leave; your faction's
-   relations moved by the politics engine like any other. The Factions tab comes with it: your
-   faction's roster, every faction's relations, the war log, your standing.
+2. **0.2.0, the politics engine.** Events, relations rebuilt on load, news.
+3. **0.3.0, your faction.** Founding it, companions as members, disbanding, and no save ever
+   holding it; its relations moved by the politics engine like any other's. The Factions tab came
+   with it: your faction's roster, every faction's relations, the war log, your standing.
 4. **0.4.0, territory.** The light steer, fronts in the news and on the map.
-5. **0.5.0, settler loyalty** (section 7, built): loyalty, join requests, sworn members, and
+5. **0.5.0, settler loyalty** (section 7): loyalty, join requests, sworn members, and
    members moving to another of your camps when theirs falls; rival outposts you beat may
    surrender or come over to you (section 8).
 6. **0.6.0, faction perks** (section 9): a small perk from each faction your members came from,
@@ -922,20 +934,10 @@ From the Homestead thread on Discord (June to October 2026), asks that land on F
 
 ## Later
 
-- **The player's faction (allegiance and defection).** A settlement recruits residents, but a
-  faction keeps members. Residents who prosper drift back to their mother faction unless the
-  player brings them into a faction of their own. Members' loyalty rises with prosperity, service
-  and victories and falls with losses, hunger and the player's absence; a rival faction's pull
-  grows with rank and war. Members defect from a faction that is losing ground. It needs either a
-  declared community slot the player names, or a script-only allegiance kept by per-NPC goodwill.
-  The Trashman faction mod shows the declared route through DLTX: append the community and its
-  `actor_` twin to `communities`, a column to every row of `[communities_relations]`, the two new
-  rows and `[communities_sympathy]`, then register it in `squad_community_by_behaviour`, the news
-  channels and the Relations tab. Community indices collide between such mods (Trashman takes 32
-  and 33), so the slot needs a check at load. NPCs join with `set_character_community` (Convert
-  Surrendering Enemies re-registers them in place afterward); the player's own faction change
-  goes through `set_actor_true_community`, which Faction Story Safeguard owns, and
-  `xr_effects.drx_sl_change_factions`, which Immersive Faction Swap wraps.
+- **More pull on your members.** Loyalty (section 7) already rises with work, comfort and raids
+  beaten off, and falls with losses and wars. Still ideas: hunger and the player's absence lower it,
+  a rival faction's pull grows with rank and war, residents who prosper outside your faction drift
+  back to their mother faction, and members defect from a faction that is losing ground.
 - **Diplomacy work** that moves relations: carry terms, broker a ceasefire, escort a convoy,
   sabotage a depot.
 - **Standing beyond goodwill:** trust tiers that unlock services, favors, debts, bounties.

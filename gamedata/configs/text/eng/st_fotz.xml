@@ -13,7 +13,7 @@
 		<text>Squads lean toward winning fronts</text>
 	</string>
 	<string id="ui_mcm_fotz_territory_desc">
-		<text>A faction sends its squads toward ground its enemies hold where it outnumbers them on that level, and less often where it is outnumbered. Only a bias in the game's own choice of where squads go: no orders, no new squads. Off in Warfare mode, which runs the squads itself.</text>
+		<text>A faction sends its squads more often toward ground its enemies hold where it outnumbers them on that level, and less often where it is outnumbered. Only a bias in the game's own choice of where squads go: no orders, no new squads. Off in Warfare mode, which runs the squads itself.</text>
 	</string>
 	<string id="ui_mcm_fotz_map">
 		<text>Fronts on the PDA map</text>
@@ -25,7 +25,7 @@
 		<text>News on the PDA</text>
 	</string>
 	<string id="ui_mcm_fotz_news_desc">
-		<text>Factions announce wars, truces and alliances on the PDA. With Everything, they also report the ground they take.</text>
+		<text>Factions announce wars, truces and alliances on the PDA. With Everything, they also report the ground they take and the fronts where they gain the upper hand.</text>
 	</string>
 	<string id="ui_mcm_lst_fotz_news_off">
 		<text>Off</text>
@@ -94,13 +94,13 @@
 		<text>Lead a faction of your own</text>
 	</string>
 	<string id="ui_mcm_fotz_faction_desc">
-		<text>Found a faction of your own. It starts with the friends and enemies of the faction you came from, and your companions join it. Turned off, it is disbanded and everyone goes back to their old faction. No save ever holds it, so removing the mod later needs nothing.</text>
+		<text>Found a faction of your own. It starts with the friends and enemies of the faction you came from, and your companions join it. Turned off, it is disbanded and everyone goes back to their old faction. No save ever holds it, so only your faction's patches need removing before you remove the mod (the switch further down).</text>
 	</string>
 	<string id="ui_mcm_fotz_faction_name">
 		<text>Its name</text>
 	</string>
 	<string id="ui_mcm_fotz_faction_name_desc">
-		<text>What your faction is called in the news.</text>
+		<text>What your faction is called in the news, on the Factions page and in the inventory.</text>
 	</string>
 	<string id="ui_mcm_fotz_faction_join">
 		<text>You join it</text>
@@ -269,7 +269,7 @@
 		<text>Not counted yet: the census comes shortly after a load.</text>
 	</string>
 	<string id="st_fotz_tab_fighting_none">
-		<text>No fighting: no two hostile factions share a level.</text>
+		<text>No fighting: no two hostile factions have enough fighters on the same level.</text>
 	</string>
 	<string id="st_fotz_fight_control">
 		<text>{place}: {w} in control, {l} nearly gone</text>
@@ -338,7 +338,7 @@
 		<text>Its own PDA tab</text>
 	</string>
 	<string id="ui_mcm_fotz_pda_tab_desc">
-		<text>The Factions page opens your way: from its tile in Mod App Creator's launcher, from a PDA tab of its own (check this), or in a window of its own with the key below. Without Mod App Creator it always has its tab.</text>
+		<text>The Factions page opens your way: from its tile in Mod App Creator's launcher, from a PDA tab of its own (check this), or in a window of its own with the key above. Without Mod App Creator it always has its tab.</text>
 	</string>
 	<string id="st_fotz_tab_sep">
 		<text>·</text>
@@ -516,7 +516,7 @@
 		<text>Faction perks</text>
 	</string>
 	<string id="ui_mcm_fotz_perks_desc">
-		<text>A member who came from another faction brings a small perk of theirs while you're not at war with it, growing faster with each member from that faction, more for higher ranks, and strongest near them, so settlements all over pay: a discount on one kind of goods at their traders or on airlifts, mercs likelier to take your contract, outposts likelier to come over, Bandit squads on your map, or radio chatter. The Factions page lists the perks where you are. Members from a faction also make your relations with it move more, for better or worse.</text>
+		<text>A member who came from another faction brings a small perk of theirs while you're not at war with it: a discount on one kind of goods at their traders or on airlifts, mercs likelier to take your contract, outposts likelier to come over, Bandit squads on your map, or radio chatter. It grows faster with each member from that faction, more for higher ranks, and is strongest near them, so settlements all over pay. The Factions page lists the perks where you are. Members from a faction also make your relations with it move more, for better or worse.</text>
 	</string>
 	<string id="ui_mcm_fotz_perks_trade_max">
 		<text>Perks: most off goods (%)</text>

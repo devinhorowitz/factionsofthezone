@@ -358,7 +358,7 @@ def whole_lists(srcs):
     check(lines(t.page().fights) == ["Not counted yet: the census comes shortly after a load."],
           "before the census: %s" % lines(t.page().fights))
     t.run("fotz_territory.COUNTED = true")
-    check(lines(t.page().fights) == ["No fighting: no two hostile factions share a level."], "none: %s" % lines(t.page().fights))
+    check(lines(t.page().fights) == ["No fighting: no two hostile factions have enough fighters on the same level."], "none: %s" % lines(t.page().fights))
     t.run(FRONTS)
     fx = t.env.fights(t.p.g.fotz_territory.FRONTS, "dolg")
     got = [t.env.fight_line(fx[i], "dolg") for i in range(1, len(fx) + 1)]

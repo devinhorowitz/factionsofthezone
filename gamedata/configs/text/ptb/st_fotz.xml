@@ -13,7 +13,7 @@
 		<text>Esquadroes tendem a ir as frentes vencedoras</text>
 	</string>
 	<string id="ui_mcm_fotz_territory_desc">
-		<text>Uma faccao envia seus esquadroes para o territorio que seus inimigos controlam quando esta em maior numero nesse nivel, e com menos frequencia quando esta em menor numero. E apenas uma inclinacao na escolha que o proprio jogo faz de para onde os esquadroes vao: sem ordens, sem novos esquadroes. Desativado no modo Warfare, que controla os esquadroes por conta propria.</text>
+		<text>Uma faccao envia seus esquadroes com mais frequencia para o territorio que seus inimigos controlam quando esta em maior numero nesse nivel, e com menos frequencia quando esta em menor numero. E apenas uma inclinacao na escolha que o proprio jogo faz de para onde os esquadroes vao: sem ordens, sem novos esquadroes. Desativado no modo Warfare, que controla os esquadroes por conta propria.</text>
 	</string>
 	<string id="ui_mcm_fotz_map">
 		<text>Frentes no mapa do PDA</text>
@@ -25,7 +25,7 @@
 		<text>Noticias no PDA</text>
 	</string>
 	<string id="ui_mcm_fotz_news_desc">
-		<text>As faccoes anunciam guerras, treguas e aliancas no PDA. Com a opcao Tudo, tambem relatam o territorio que conquistam.</text>
+		<text>As faccoes anunciam guerras, treguas e aliancas no PDA. Com a opcao Tudo, tambem relatam o territorio que conquistam e as frentes em que passam a ter vantagem.</text>
 	</string>
 	<string id="ui_mcm_lst_fotz_news_off">
 		<text>Desligado</text>
@@ -94,13 +94,13 @@
 		<text>Liderar uma faccao propria</text>
 	</string>
 	<string id="ui_mcm_fotz_faction_desc">
-		<text>Funde uma faccao propria. Ela comeca com os amigos e inimigos da faccao da qual voce veio, e seus companheiros entram nela. Se desativado, ela e dissolvida e todos voltam a sua faccao anterior. Nenhum save a guarda, entao remover o mod depois nao exige nada.</text>
+		<text>Funde uma faccao propria. Ela comeca com os amigos e inimigos da faccao da qual voce veio, e seus companheiros entram nela. Se desativado, ela e dissolvida e todos voltam a sua faccao anterior. Nenhum save a guarda, entao, antes de remover o mod, basta remover os emblemas dela (opcao mais abaixo).</text>
 	</string>
 	<string id="ui_mcm_fotz_faction_name">
 		<text>Nome da faccao</text>
 	</string>
 	<string id="ui_mcm_fotz_faction_name_desc">
-		<text>Como sua faccao e chamada nas noticias.</text>
+		<text>Como sua faccao e chamada nas noticias, na pagina Faccoes e no inventario.</text>
 	</string>
 	<string id="ui_mcm_fotz_faction_join">
 		<text>Voce entra nela</text>
@@ -268,7 +268,7 @@
 		<text>Ainda nao contado: o censo vem logo apos o carregamento.</text>
 	</string>
 	<string id="st_fotz_tab_fighting_none">
-		<text>Sem combates: duas faccoes hostis nao dividem nenhum nivel.</text>
+		<text>Sem combates: nenhum nivel tem duas faccoes hostis em numero suficiente.</text>
 	</string>
 	<string id="st_fotz_fight_control">
 		<text>{place}: {w} no controle, {l} quase sem forcas</text>
@@ -337,7 +337,7 @@
 		<text>Aba propria no PDA</text>
 	</string>
 	<string id="ui_mcm_fotz_pda_tab_desc">
-		<text>A pagina Faccoes abre do seu jeito: pelo atalho no launcher do Mod App Creator, por uma aba propria no PDA (marque esta opcao) ou em uma janela propria com a tecla abaixo. Sem o Mod App Creator, ela sempre tem sua aba.</text>
+		<text>A pagina Faccoes abre do seu jeito: pelo atalho no launcher do Mod App Creator, por uma aba propria no PDA (marque esta opcao) ou em uma janela propria com a tecla acima. Sem o Mod App Creator, ela sempre tem sua aba.</text>
 	</string>
 	<string id="st_fotz_tab_sep">
 		<text>-</text>

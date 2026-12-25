@@ -70,8 +70,8 @@ Save it as `fotz_bracer_patch.dds`: BC3 (DXT5) or uncompressed, with mipmaps.
 
 ## See it in game
 
-- **The emblem:** found your faction in MCM (Factions of the Zone, then Your faction) and open the
-  Factions page. Your emblem is at the top.
+- **The emblem:** found your faction in MCM (Factions of the Zone, "Lead a faction of your own") and
+  open the Factions page. Your emblem is at the top.
 - **The patch:** buy one from a trader, Sidorovich in Cordon or one of your old faction's (the
   [README](../README.md#features) lists them): "Can you get patches sewn for my faction?" It shows
   your art in your inventory.

@@ -13,6 +13,9 @@
 
 - **TALKER** stopped with "attempt to concatenate local 'faction'" on your faction's members: it
   knows only the game's factions. It now gets your faction's name for them (reported by kam).
+- **MCM's texts:** the faction switch says its patches have to go before you remove the mod, and the
+  page's PDA tab option points to the key above it, not below. The page's "No fighting" no longer
+  says that no two hostile factions share a level when a few stragglers do.
 
 ## 1.1.0 — 2026-11-08
 

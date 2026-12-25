@@ -43,8 +43,8 @@ is the `VERSION = "x.y.z"` line in that script. Below, `<folder>` is that folder
 2. Download it into a new folder outside `mods\`, such as `downloads\fotz-<version>\`.
 3. Compute its SHA-256 (`certutil -hashfile <zip> SHA256`). It must equal the digest. If it
    doesn't, tell the player and stop.
-4. List the zip. It holds one folder, `Factions of the Zone`, with `gamedata\`, `README.md` and
-   `LICENSE`. Anything else: stop and ask.
+4. List the zip. It holds one folder, `Factions of the Zone`, with `gamedata\`, `README.md`,
+   `CHANGELOG.md` and `LICENSE`. Anything else: stop and ask.
 
 ## 4. Install
 

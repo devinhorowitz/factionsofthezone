@@ -23,7 +23,7 @@ change make a pair, starting from the relations it was founded with. Its members
 it, and so do yours while you lead it; its members settled on a faction's ground strain its pair
 with that faction (fotz_territory), a grievance of its own, voiced by the faction whose ground it
 is if it ends in war; the day's pressure on its pair with a faction grows with the members who
-came from that faction (fotz_perks.amp). A new faction, or none, drops what was kept for the last;
+came from that faction (fotz_perks.amp_all). A new faction, or none, drops what was kept for the last;
 a parked one (fotz_faction) keeps it.
 --]]
 
@@ -1031,8 +1031,8 @@ function on_census(c)
 end
 
 -- every pair back where it started (the game's relations, or your faction's founding ones),
--- mid-save: drift, pressure and events go, and the history keeps a line for it. The Factions tab's
--- "Restore relations"
+-- mid-save: drift, pressure and events go, and the history keeps a line for it. MCM's "Reset
+-- relations to a new game's" (fotz_tab)
 function restore()
     local st = state()
     for k, ev in pairs(st.events) do

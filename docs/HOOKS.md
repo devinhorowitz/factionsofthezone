@@ -21,9 +21,10 @@ A mod gets three things:
    `fotz_api.name(f)` and `fotz_api.place_name(smart)`, which give what the news shows.
 3. **What Factions hands out is a copy.** Changing a payload or a read's result changes nothing in
    Factions. Every handler of one callback gets the same table, though.
-4. **Callbacks run inside Factions' daily tick.** Each send is wrapped in its own `pcall`, so a
-   handler's error is logged and the tick goes on. A failing handler does stop the handlers after
-   it in that one send, so keep handlers short or guard them yourself.
+4. **Callbacks run inside Factions' own code,** most of them in its daily tick; a pair another
+   script changed, MCM's reset and disbanding send theirs as they happen. Each send is wrapped in
+   its own `pcall`, so a handler's error is logged and Factions goes on. A failing handler does stop
+   the handlers after it in that one send, so keep handlers short or guard them yourself.
 5. **Nudges are paced like everything else.** They wait in the pair's pressure and move the
    relation within the daily budget and the caps. Nothing here sets a relation. To set one
    outright, such as a story ceasefire, set it with `relation_registry` as you would today.
@@ -58,7 +59,7 @@ end
 |---|---|---|
 | `fotz_on_census(c)` | After each census (each new game day, and about 30 s after each load), once Factions has used it | `date` ("YYYY-MM-DD HH:MM"), `cause` ("load" or "day"), `smarts` (smart = faction), `contested` (a list of smarts), `factions` (faction = `squads`, `fighters`, `levels`, which is level = fighters) |
 | `fotz_on_ground_taken(t)` | At the daily tick, once for each smart one faction took from another since the day before: every one, not only the three the news shows. A smart left empty isn't "taken". The last census's holders are saved, so a change across a save and load counts. | `smart`, `place` (its display name), `level` (when known), `by`, `from`, `date`, `counted` (whether politics counted it: only pairs it follows, while it runs), `weight` (its place-of-interest weight, 1 if none) |
-| `fotz_on_front_shift(t)` | A side newly has the upper hand on a front (two thirds of the two sides' fighters on the level), on fronts of 10 fighters or more. Every one, not only the two a day the news shows; never from the first census after a load. | `level`, `by`, `from`, `by_fighters`, `from_fighters`, `date` |
+| `fotz_on_front_shift(t)` | A side newly has the upper hand on a front (two thirds of the two sides' fighters on the level), on fronts of 10 fighters or more that were there at the last census. Every one, not only the two a day the news shows; never from the first census after a load. | `level`, `by`, `from`, `by_fighters`, `from_fighters`, `date` |
 | `fotz_on_politics(e)` | A war, truce or alliance starts or ends | `kind` ("war", "truce", "alliance", "war_over", "truce_over", "alliance_over"), `a`, `b` (in name order), `day`. A start: `voice` (the side whose news it is); a war's `cause` ("kills", "ground", "front", "settled", "incident") and `at` and `place` when it has one; a truce's `until`; an alliance's `enemy` when a common enemy made it. An end: `since`, and `why`: "truce" (a war ending in one), "expired" (a truce), "lapsed" (an alliance), "changed" (another script set the pair), "reset" (MCM's reset) or "disbanded" (the player's faction is gone) |
 
 ## Reads
@@ -79,7 +80,7 @@ All are functions of `fotz_api`.
 | `fronts()` | the fronts, biggest first: `level`, `a`, `b`, `fa`, `fb`, `leader` (nil while it's close) |
 | `pair(a, b)` | nil for a pair Factions never moves; else `relation` (live, a toward b), `start` (without Factions' drift), `drift`, `pending` (the pressure waiting; a grievance joins it at the next daily tick), `trend` (the day's move), and `event` (`kind`, `a`, `b`, `since`, `until`, `cause`, `at`, `voice`, `enemy`) or nil |
 | `events()` | the wars, truces and alliances in force, the oldest first, as `pair`'s `event` |
-| `history(n)` | the last `n` events (all of them without `n`), newest first: the page's War log |
+| `history(n)` | the last `n` events (all of them without `n`), newest first: the page's War log. Each has `kind` and `day`, and `a` and `b` except for MCM's reset (`kind` "restored"); a start adds `voice`, `cause`, `at` and `enemy`, an end `since` |
 | `census()` | the last census, as `fotz_on_census` gives it, or nil |
 | `own()` | the player's faction (`id`, `name`, `mother`, `founded`, `members`, the living ones), or nil |
 | `place_weight(smart)` | its weight as a place of interest, 1 if it's none |

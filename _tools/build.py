@@ -1,9 +1,9 @@
 """Check Factions of the Zone and install it as an MO2 mod.
 
 Writes the translated string tables (build_text.py), then checks: every XML parses (string tables
-in their language's code page), every script compiles under LuaJIT 2.0, the scripts' VERSION matches this build's,
-and the tests pass. Only then mirrors gamedata/ into <mods>\\Factions of the Zone\\gamedata (files
-no longer in the source are removed there) and writes its meta.ini.
+in their language's code page), every script compiles under LuaJIT 2.0, the scripts' VERSION
+matches this build's, and the tests pass. Only then mirrors gamedata/ into <mods>\\Factions of the
+Zone\\gamedata (files no longer in the source are removed there) and writes its meta.ini.
 
     build.py                      check and install into D:\\GAMMA\\mods
     build.py --check              check only

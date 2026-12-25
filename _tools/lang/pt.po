@@ -26,8 +26,8 @@ msgid "Squads lean toward winning fronts"
 msgstr "Esquadroes tendem a ir as frentes vencedoras"
 
 msgctxt "ui_mcm_fotz_territory_desc"
-msgid "A faction sends its squads toward ground its enemies hold where it outnumbers them on that level, and less often where it is outnumbered. Only a bias in the game's own choice of where squads go: no orders, no new squads. Off in Warfare mode, which runs the squads itself."
-msgstr "Uma faccao envia seus esquadroes para o territorio que seus inimigos controlam quando esta em maior numero nesse nivel, e com menos frequencia quando esta em menor numero. E apenas uma inclinacao na escolha que o proprio jogo faz de para onde os esquadroes vao: sem ordens, sem novos esquadroes. Desativado no modo Warfare, que controla os esquadroes por conta propria."
+msgid "A faction sends its squads more often toward ground its enemies hold where it outnumbers them on that level, and less often where it is outnumbered. Only a bias in the game's own choice of where squads go: no orders, no new squads. Off in Warfare mode, which runs the squads itself."
+msgstr "Uma faccao envia seus esquadroes com mais frequencia para o territorio que seus inimigos controlam quando esta em maior numero nesse nivel, e com menos frequencia quando esta em menor numero. E apenas uma inclinacao na escolha que o proprio jogo faz de para onde os esquadroes vao: sem ordens, sem novos esquadroes. Desativado no modo Warfare, que controla os esquadroes por conta propria."
 
 msgctxt "ui_mcm_fotz_map"
 msgid "Fronts on the PDA map"
@@ -42,8 +42,8 @@ msgid "News on the PDA"
 msgstr "Noticias no PDA"
 
 msgctxt "ui_mcm_fotz_news_desc"
-msgid "Factions announce wars, truces and alliances on the PDA. With Everything, they also report the ground they take."
-msgstr "As faccoes anunciam guerras, treguas e aliancas no PDA. Com a opcao Tudo, tambem relatam o territorio que conquistam."
+msgid "Factions announce wars, truces and alliances on the PDA. With Everything, they also report the ground they take and the fronts where they gain the upper hand."
+msgstr "As faccoes anunciam guerras, treguas e aliancas no PDA. Com a opcao Tudo, tambem relatam o territorio que conquistam e as frentes em que passam a ter vantagem."
 
 msgctxt "ui_mcm_lst_fotz_news_off"
 msgid "Off"
@@ -134,16 +134,16 @@ msgid "Lead a faction of your own"
 msgstr "Liderar uma faccao propria"
 
 msgctxt "ui_mcm_fotz_faction_desc"
-msgid "Found a faction of your own. It starts with the friends and enemies of the faction you came from, and your companions join it. Turned off, it is disbanded and everyone goes back to their old faction. No save ever holds it, so removing the mod later needs nothing."
-msgstr "Funde uma faccao propria. Ela comeca com os amigos e inimigos da faccao da qual voce veio, e seus companheiros entram nela. Se desativado, ela e dissolvida e todos voltam a sua faccao anterior. Nenhum save a guarda, entao remover o mod depois nao exige nada."
+msgid "Found a faction of your own. It starts with the friends and enemies of the faction you came from, and your companions join it. Turned off, it is disbanded and everyone goes back to their old faction. No save ever holds it, so only your faction's patches need removing before you remove the mod (the switch further down)."
+msgstr "Funde uma faccao propria. Ela comeca com os amigos e inimigos da faccao da qual voce veio, e seus companheiros entram nela. Se desativado, ela e dissolvida e todos voltam a sua faccao anterior. Nenhum save a guarda, entao, antes de remover o mod, basta remover os emblemas dela (opcao mais abaixo)."
 
 msgctxt "ui_mcm_fotz_faction_name"
 msgid "Its name"
 msgstr "Nome da faccao"
 
 msgctxt "ui_mcm_fotz_faction_name_desc"
-msgid "What your faction is called in the news."
-msgstr "Como sua faccao e chamada nas noticias."
+msgid "What your faction is called in the news, on the Factions page and in the inventory."
+msgstr "Como sua faccao e chamada nas noticias, na pagina Faccoes e no inventario."
 
 msgctxt "ui_mcm_fotz_faction_join"
 msgid "You join it"
@@ -366,8 +366,8 @@ msgid "Not counted yet: the census comes shortly after a load."
 msgstr "Ainda nao contado: o censo vem logo apos o carregamento."
 
 msgctxt "st_fotz_tab_fighting_none"
-msgid "No fighting: no two hostile factions share a level."
-msgstr "Sem combates: duas faccoes hostis nao dividem nenhum nivel."
+msgid "No fighting: no two hostile factions have enough fighters on the same level."
+msgstr "Sem combates: nenhum nivel tem duas faccoes hostis em numero suficiente."
 
 msgctxt "st_fotz_fight_control"
 msgid "{place}: {w} in control, {l} nearly gone"
@@ -458,8 +458,8 @@ msgid "Its own PDA tab"
 msgstr "Aba propria no PDA"
 
 msgctxt "ui_mcm_fotz_pda_tab_desc"
-msgid "The Factions page opens your way: from its tile in Mod App Creator's launcher, from a PDA tab of its own (check this), or in a window of its own with the key below. Without Mod App Creator it always has its tab."
-msgstr "A pagina Faccoes abre do seu jeito: pelo atalho no launcher do Mod App Creator, por uma aba propria no PDA (marque esta opcao) ou em uma janela propria com a tecla abaixo. Sem o Mod App Creator, ela sempre tem sua aba."
+msgid "The Factions page opens your way: from its tile in Mod App Creator's launcher, from a PDA tab of its own (check this), or in a window of its own with the key above. Without Mod App Creator it always has its tab."
+msgstr "A pagina Faccoes abre do seu jeito: pelo atalho no launcher do Mod App Creator, por uma aba propria no PDA (marque esta opcao) ou em uma janela propria com a tecla acima. Sem o Mod App Creator, ela sempre tem sua aba."
 
 msgctxt "st_fotz_tab_sep"
 msgid "·"
@@ -694,7 +694,7 @@ msgid "Faction perks"
 msgstr "Vantagens de faccao"
 
 msgctxt "ui_mcm_fotz_perks_desc"
-msgid "A member who came from another faction brings a small perk of theirs while you're not at war with it, growing faster with each member from that faction, more for higher ranks, and strongest near them, so settlements all over pay: a discount on one kind of goods at their traders or on airlifts, mercs likelier to take your contract, outposts likelier to come over, Bandit squads on your map, or radio chatter. The Factions page lists the perks where you are. Members from a faction also make your relations with it move more, for better or worse."
+msgid "A member who came from another faction brings a small perk of theirs while you're not at war with it: a discount on one kind of goods at their traders or on airlifts, mercs likelier to take your contract, outposts likelier to come over, Bandit squads on your map, or radio chatter. It grows faster with each member from that faction, more for higher ranks, and is strongest near them, so settlements all over pay. The Factions page lists the perks where you are. Members from a faction also make your relations with it move more, for better or worse."
 msgstr "Um membro vindo de outra faccao traz uma pequena vantagem dela enquanto voce nao estiver em guerra com ela, que cresce mais rapido a cada membro dessa faccao, mais para ranks mais altos, e e mais forte perto deles, de modo que assentamentos por toda parte contribuem: um desconto em um tipo de mercadoria nos comerciantes deles ou em transportes aereos, mercenarios mais propensos a aceitar seu contrato, postos mais propensos a passar para o seu lado, esquadroes de Bandidos no seu mapa ou conversa de radio. A pagina Faccoes lista as vantagens onde voce esta. Membros de uma faccao tambem fazem suas relacoes com ela se moverem mais, para melhor ou pior."
 
 msgctxt "ui_mcm_fotz_perks_trade_max"
