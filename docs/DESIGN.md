@@ -913,7 +913,7 @@ From the Homestead thread on Discord (June to October 2026), asks that land on F
 
 ## Milestones
 
-The first eight are built.
+The first nine are built.
 
 1. **0.1.0, the census.** Read-only; learn the world.
 2. **0.2.0, the politics engine.** Events, relations rebuilt on load, news.
@@ -930,7 +930,8 @@ The first eight are built.
    into subpages that list everything; Reset relations moved to MCM.
 8. **1.1.0** (2026-11-08): hooks for other mods (`fotz_api`, docs/HOOKS.md), first for Zone Civil
    War, and every place in the news named.
-9. **Partners.** Seasons, Homestead's hooks, Capture the Zone.
+9. **1.2.0** (2026-12-25): Brazilian Portuguese, and TALKER names your faction's members.
+10. **Partners.** Seasons, Homestead's hooks, Capture the Zone.
 
 ## Later
 
