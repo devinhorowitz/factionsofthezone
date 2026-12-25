@@ -3,7 +3,8 @@
     census_report.py [fotz_census.jsonl]      the latest census, then each day's changes
     census_report.py --all [file]             every census in full
 
-With no file it reads the game's appdata folder (D:\\ANOMALY\\appdata here). Censuses taken after
+With no file it reads the game's appdata folder (D:\\ANOMALY\\appdata here). The log the game put
+aside when it grew full (fotz_census.old.jsonl, beside it) is read first, so the days run on. Censuses taken after
 a load on the same game date as the one before are folded into it: a reload doesn't move the
 world.
 """
@@ -14,6 +15,13 @@ import sys
 DEFAULT = r"D:\ANOMALY\appdata\fotz_census.jsonl"
 
 
+def logs(path):
+    """The log's files, oldest first: the one put aside, when there is one, and the log."""
+    root, ext = os.path.splitext(path)
+    old = root + ".old" + ext
+    return [p for p in (old, path) if os.path.exists(p)]
+
+
 def load(path):
     out = []
     for n, line in enumerate(open(path, encoding="utf-8"), 1):
@@ -22,7 +30,7 @@ def load(path):
             try:
                 out.append(json.loads(line))
             except ValueError as e:
-                print("line %d unreadable: %s" % (n, e))
+                print("%s, line %d unreadable: %s" % (os.path.basename(path), n, e))
     return out
 
 
@@ -70,10 +78,11 @@ def changes(a, b):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     path = args[0] if args else DEFAULT
-    if not os.path.exists(path):
+    files = logs(path)
+    if not files:
         print("no census log at %s" % path)
         return 1
-    cs = load(path)
+    cs = [c for p in files for c in load(p)]
     if not cs:
         print("the census log is empty")
         return 1

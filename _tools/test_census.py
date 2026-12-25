@@ -4,7 +4,8 @@ The world: eleven squads on two levels and six smarts, with relations that make 
 enemies. Checked: the counts per faction (squads, fighters, tiers, ranks, levels, story squads),
 which faction holds each smart and which are contested, the relations and goodwill read, the
 JSON (it parses, keys sorted, strings escaped), the daily schedule (the wait after a load, one
-census a day, the MCM switch), that an error stays inside the census, one level's ground counted on
+census a day, the MCM switch), the log's size (a full one is put aside as the old one, the one
+before it goes, and a file that can't be moved is written on), that an error stays inside the census, one level's ground counted on
 its own as the census counts it, and that nothing is written to the world.
 
     python test_census.py            the real script
@@ -41,7 +42,7 @@ MUTANTS = {
     "toward_actor": ("community_relation(a, actor_comm)", "community_relation(actor_comm, a)"),
     "unsorted": ("        table.sort(keys)\n", ""),
     "quote": ("if ch == '\"' then return '\\\\\"' end", "if ch == '\"' then return '\"' end"),
-    "overwrite": ('io.open(path(), "a")', 'io.open(path(), "w")'),
+    "overwrite": ('    f:write(line, "\\n")\n', '    f:close() f = io.open(p, "w") f:write(line, "\\n")\n'),
     "no_front_count": ("                fr.n = fr.n + 1\n", ""),
     "listeners_need_log": ("if not (enabled() or #LISTENERS > 0) then", "if not enabled() then"),
     # hooks for other mods (fotz_api): the census after Factions' listeners, a failing hook kept apart
@@ -50,10 +51,17 @@ MUTANTS = {
     "front_smarts": ("                fr.smarts[#fr.smarts + 1] = name\n", ""),
     "write_when_off": ("        if enabled() then\n            local ok2, err2 = pcall",
                        "        if true then\n            local ok2, err2 = pcall"),
-    "log_failure_stops_census": ("            local ok2, err2 = pcall(function()\n                local f = assert(io.open(path(), \"a\"))\n"
-                                 "                f:write(to_json(c), \"\\n\")\n                f:close()\n            end)\n",
-                                 "            local f = assert(io.open(path(), \"a\"))\n            f:write(to_json(c), \"\\n\")\n"
-                                 "            f:close()\n            local ok2, err2 = true, nil\n"),
+    "log_failure_stops_census": ("            local ok2, err2 = pcall(function()\n                append(to_json(c))\n            end)\n",
+                                 "            append(to_json(c))\n            local ok2, err2 = true, nil\n"),
+    # the log's size
+    "log_unbounded": ("    if (f:seek(\"end\") or 0) >= MAX_BYTES then\n", "    if false then\n"),
+    "log_anew_each_time": ("    if (f:seek(\"end\") or 0) >= MAX_BYTES then\n", "    if true then\n"),
+    "log_dropped": ("            assert(os.rename(aside, old))\n", "            os.remove(aside)\n"),
+    "log_before_stays": ("            os.remove(old)\n", "            assert(not io.open(old))\n"),
+    "log_before_first": ("            os.remove(aside)\n", "            os.remove(aside)\n            os.remove(old)\n"),
+    "log_stray_aside": ("            os.remove(aside)\n", "            assert(not io.open(aside))\n"),
+    "log_full_unguarded": ("        local ok, err = pcall(function()\n            local aside", "        local ok, err = true, (function(g) return g() end)(function()\n            local aside"),
+    "log_full_silent": ('            printf("! [fotz-census] the log is full', '            local _ = ("! [fotz-census] the log is full'),
     # one level's ground on its own (the 2026-11-07 sweep, C5)
     "level_ground_all_smarts": ("        if level_of(s.smrt) == lv then", "        if true then"),
     "level_ground_all_squads": ("        if sq and sq.smart_id and here[sq.smart_id] then", "        if sq and sq.smart_id then"),
@@ -360,7 +368,39 @@ def run(src):
               "a failing hook wasn't logged as one")
         g.OUTDIR = out.replace("\\", "/")
 
-        log = list(g.LOG.values())
+        # a full log: put aside as the old one, a new one started; the next time, the one before goes
+        old = os.path.join(out, "fotz_census.old.jsonl")
+        read = lambda p: io.open(p, encoding="utf-8").read().splitlines() if os.path.exists(p) else None
+        said = len(g.LOG)
+        check(env.MAX_BYTES == 5 * 1024 * 1024, "the log's limit is %s" % env.MAX_BYTES)
+        check(os.path.getsize(path) < env.MAX_BYTES and read(old) is None, "put aside before it is full")
+        day = [18]
+
+        def census():
+            """another day's census: the lines of the log and of the old one, by date"""
+            day[0] += 1
+            g.DATE[3] = day[0]
+            g.NOW += 60000
+            cb["actor_on_update"]()
+            return [[json.loads(l)["date"][8:10] for l in read(p)] if read(p) is not None else None for p in (path, old)]
+        env.MAX_BYTES = os.path.getsize(path) + 1
+        check(census() == [["14", "15", "19"], None], "one byte under the limit it is written on")
+        check(census() == [["20"], ["14", "15", "19"]], "a full log: a new one, the full one beside it")
+        env.MAX_BYTES = 1
+        io.open(path + ".tmp", "w").write("left by a game that stopped halfway")
+        check(census() == [["21"], ["20"]] and not os.path.exists(path + ".tmp"), "full again: the one before goes")
+        # one another program holds: said, written on, and the old one stays
+        lua.execute("RENAME = os.rename; os.rename = function() return nil, 'locked' end")
+        check(census() == [["21", "22"], ["20"]], "a log that can't be moved is written on")
+        lua.execute("os.rename = RENAME")
+        new = list(g.LOG.values())[said:]
+        check(sum("the log is full" in l and "locked" in l for l in new) == 1, "said once: %s" % new)
+        # the report reads both, oldest first
+        import census_report
+        got = [c["date"][8:10] for p in census_report.logs(path) for c in census_report.load(p)]
+        check(got == ["20", "21", "22"], "the report reads the old log first: %s" % got)
+
+        log = list(g.LOG.values())[:said]
         check(sum(l.startswith("[fotz-census] ") for l in log) == 4, "summary lines: %s" % log)
         check(all("%" not in l for l in log), "a %% reached the log: %s" % log)
         check("2012-05-14 08:00 (load): 11 squads, 22 fighters, 4 smarts held, 1 contested" in log[0],

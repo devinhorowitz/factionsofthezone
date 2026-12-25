@@ -241,8 +241,9 @@ before you remove it.
 **Census.** Once a game day, and once after each load, it counts every faction's squads and
 fighters by tier, rank and level, which faction holds each smart terrain and which are contested,
 and the relations between the factions and toward you. With its log on, each census is one line
-in `fotz_census.jsonl` in the game's appdata folder (`<Anomaly>\appdata`).
-`_tools/census_report.py` reads that file and prints the latest census and each day's changes:
+in `fotz_census.jsonl` in the game's appdata folder (`<Anomaly>\appdata`). At 5 MB the log becomes
+`fotz_census.old.jsonl`, in the place of the one before, and a new one is started, so the two take
+about 10 MB at most. `_tools/census_report.py` reads both and prints the latest census and each day's changes:
 
 ```
 python _tools/census_report.py "<Anomaly>\appdata\fotz_census.jsonl"
