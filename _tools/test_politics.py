@@ -5,7 +5,7 @@ and fronts name a war's cause and voice, with the news levels; a common enemy ma
 that lapses once the enemy is gone; each reason to stand down puts the game's relations back;
 a relation another mod changed becomes the new start; a save and load rebuild the same matrix;
 offline kills pass through the wrapper; the player's kills, silent kills and ignored kills; the
-caps; members from a faction moving your faction's pair with it more (fotz_perks.amp), either way
+caps; members from a faction moving your faction's pair with it more (fotz_perks.amp_all), either way
 round, and no other pair; and the shipped config's pairs.
 
     python test_politics.py            the real script
@@ -886,7 +886,7 @@ def old_fixed(src):
 
 
 def restore(src):
-    # the Factions tab's "Restore relations": every pair back at its start, events ended, mid-save
+    # MCM's "Reset relations to a new game's": every pair back at its start, events ended, mid-save
     w = World(src, anchors=DK_ANCHORS)
     w.run('day("2012-05-01")')
     w.run('kill("dolg", "killer", "veteran", 200)')

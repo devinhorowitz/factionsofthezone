@@ -440,13 +440,13 @@ function choose(s)
     end
 end
 
--- everything the page shows
 -- your side: the faction you lead, or without one your own
 function side()
     local F = fotz_faction and fotz_faction.F
     return F and fotz_politics.OWN or get_actor_true_community()
 end
 
+-- everything the page shows
 function page()
     local P = fotz_politics
     local F = fotz_faction and fotz_faction.F

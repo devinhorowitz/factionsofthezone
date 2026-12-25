@@ -34,8 +34,8 @@ msgid "News on the PDA"
 msgstr "Новости в КПК"
 
 msgctxt "ui_mcm_fotz_news_desc"
-msgid "Factions announce wars, truces and alliances on the PDA. With Everything, they also report the ground they take."
-msgstr "Группировки объявляют в КПК войны, перемирия и союзы. В режиме «Всё» они ещё сообщают о захваченных позициях."
+msgid "Factions announce wars, truces and alliances on the PDA. With Everything, they also report the ground they take and the fronts where they gain the upper hand."
+msgstr "Группировки объявляют в КПК войны, перемирия и союзы. В режиме «Всё» они ещё сообщают о захваченных позициях и о фронтах, где взяли верх."
 
 msgctxt "ui_mcm_lst_fotz_news_off"
 msgid "Off"
@@ -55,7 +55,7 @@ msgstr "Вести перепись"
 
 msgctxt "ui_mcm_fotz_census_desc"
 msgid "Once a game day, and once after each load, count every faction's squads and the ground they hold, and write it to fotz_census.jsonl in the game's appdata folder. It changes nothing in the game."
-msgstr "Раз в игровые сутки и после каждой загрузки считать отряды каждой фракции и занятую ими территорию и записывать это в fotz_census.jsonl в папке appdata игры. На игру это не влияет."
+msgstr "Раз в игровые сутки и после каждой загрузки считать отряды каждой группировки и занятую ими территорию и записывать это в fotz_census.jsonl в папке appdata игры. На игру это не влияет."
 
 msgctxt "ui_mcm_fotz_about"
 msgid "Relations change only between factions the base game lets change, within lore limits. Factions of the Zone steps aside while the base game's dynamic relations, Fluid Relations, Dynamic Faction Relations Customizer, or Warfare mode handle relations."
@@ -126,16 +126,16 @@ msgid "Lead a faction of your own"
 msgstr "Своя группировка"
 
 msgctxt "ui_mcm_fotz_faction_desc"
-msgid "Found a faction of your own. It starts with the friends and enemies of the faction you came from, and your companions join it. Turned off, it is disbanded and everyone goes back to their old faction. No save ever holds it, so removing the mod later needs nothing."
-msgstr "Основать свою группировку. Её друзья и враги поначалу те же, что у вашей прежней группировки, а ваши спутники вступают в неё. Если выключить, группировка распускается и все возвращаются в свои прежние группировки. Ни одно сохранение её не содержит, поэтому удаление мода потом ничего не требует."
+msgid "Found a faction of your own. It starts with the friends and enemies of the faction you came from, and your companions join it. Turned off, it is disbanded and everyone goes back to their old faction. No save ever holds it, so only your faction's patches need removing before you remove the mod (the switch further down)."
+msgstr "Основать свою группировку. Её друзья и враги поначалу те же, что у вашей прежней группировки, а ваши спутники вступают в неё. Если выключить, группировка распускается и все возвращаются в свои прежние группировки. Ни одно сохранение её не содержит, поэтому перед удалением мода нужно убрать только её нашивки (переключатель ниже)."
 
 msgctxt "ui_mcm_fotz_faction_name"
 msgid "Its name"
 msgstr "Название"
 
 msgctxt "ui_mcm_fotz_faction_name_desc"
-msgid "What your faction is called in the news."
-msgstr "Как ваша группировка называется в новостях."
+msgid "What your faction is called in the news, on the Factions page and in the inventory."
+msgstr "Как ваша группировка называется в новостях, на странице «Группировки» и в инвентаре."
 
 msgctxt "ui_mcm_fotz_faction_join"
 msgid "You join it"
@@ -458,15 +458,15 @@ msgid "Its own PDA tab"
 msgstr "Своя вкладка КПК"
 
 msgctxt "ui_mcm_fotz_pda_tab_desc"
-msgid "The Factions page opens your way: from its tile in Mod App Creator's launcher, from a PDA tab of its own (check this), or in a window of its own with the key below. Without Mod App Creator it always has its tab."
-msgstr "Страница группировок открывается как вам удобнее: из значка в меню приложений Mod App Creator, из своей вкладки КПК (отметьте) или в отдельном окне по клавише ниже. Без Mod App Creator у неё всегда своя вкладка."
+msgid "The Factions page opens your way: from its tile in Mod App Creator's launcher, from a PDA tab of its own (check this), or in a window of its own with the key above. Without Mod App Creator it always has its tab."
+msgstr "Страница группировок открывается как вам удобнее: из значка в меню приложений Mod App Creator, из своей вкладки КПК (отметьте) или в отдельном окне по клавише выше. Без Mod App Creator у неё всегда своя вкладка."
 
 msgctxt "ui_mcm_fotz_territory"
 msgid "Squads lean toward winning fronts"
 msgstr "Отряды тянутся к выигрышным фронтам"
 
 msgctxt "ui_mcm_fotz_territory_desc"
-msgid "A faction sends its squads toward ground its enemies hold where it outnumbers them on that level, and less often where it is outnumbered. Only a bias in the game's own choice of where squads go: no orders, no new squads. Off in Warfare mode, which runs the squads itself."
+msgid "A faction sends its squads more often toward ground its enemies hold where it outnumbers them on that level, and less often where it is outnumbered. Only a bias in the game's own choice of where squads go: no orders, no new squads. Off in Warfare mode, which runs the squads itself."
 msgstr "Группировка чаще посылает отряды к позициям врагов там, где на этой локации её бойцов больше, и реже туда, где больше вражеских. Это лишь перевес в собственном выборе игры, куда идти отрядам: без приказов и без новых отрядов. Выключено в режиме «Война группировок», где отрядами управляет он сам."
 
 
@@ -499,8 +499,8 @@ msgid "Not counted yet: the census comes shortly after a load."
 msgstr "Ещё не подсчитано: перепись вскоре после загрузки."
 
 msgctxt "st_fotz_tab_fighting_none"
-msgid "No fighting: no two hostile factions share a level."
-msgstr "Боёв нет: ни на одной локации нет двух враждующих группировок."
+msgid "No fighting: no two hostile factions have enough fighters on the same level."
+msgstr "Боёв нет: ни на одной локации нет двух враждующих группировок с достаточными силами."
 
 msgctxt "st_fotz_fight_control"
 msgid "{place}: {w} in control, {l} nearly gone"
@@ -695,7 +695,7 @@ msgid "Faction perks"
 msgstr "Бонусы группировок"
 
 msgctxt "ui_mcm_fotz_perks_desc"
-msgid "A member who came from another faction brings a small perk of theirs while you're not at war with it, growing faster with each member from that faction, more for higher ranks, and strongest near them, so settlements all over pay: a discount on one kind of goods at their traders or on airlifts, mercs likelier to take your contract, outposts likelier to come over, Bandit squads on your map, or radio chatter. The Factions page lists the perks where you are. Members from a faction also make your relations with it move more, for better or worse."
+msgid "A member who came from another faction brings a small perk of theirs while you're not at war with it: a discount on one kind of goods at their traders or on airlifts, mercs likelier to take your contract, outposts likelier to come over, Bandit squads on your map, or radio chatter. It grows faster with each member from that faction, more for higher ranks, and is strongest near them, so settlements all over pay. The Factions page lists the perks where you are. Members from a faction also make your relations with it move more, for better or worse."
 msgstr "Боец, пришедший из другой группировки, приносит её небольшой бонус, пока вы с ней не воюете; бонус растёт всё быстрее с каждым бойцом из неё, больше за высокий ранг и сильнее всего рядом с ними, так что выгодны поселения по всей Зоне: скидка на один вид товаров у её торговцев или на авиарейсы, наёмники, охотнее берущиеся за ваш контракт, аванпосты, охотнее переходящие к вам, отряды бандитов на вашей карте или переговоры по радио. На странице «Группировки» перечислены бонусы там, где вы находитесь. А ещё бойцы из группировки делают так, что ваши отношения с ней меняются сильнее, к лучшему или к худшему."
 
 msgctxt "st_fotz_tab_perks"

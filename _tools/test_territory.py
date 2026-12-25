@@ -7,9 +7,9 @@ raises and lowers a smart's score for the right squads and passes everything els
 (other factions, squads as targets, a 0 score, varargs); story squads, companions, Homestead's
 garrisons and squads with a scripted target are left alone, and squads other mods claim (add_owner,
 AlifePlus's registry, Homestead's held squads; a claim that fails counts, and is logged once);
-MCM's switch and politics standing down
-unwind it, but never another mod's wrapper over it; wrapping again doesn't weigh twice; the
-census's log line and counters; the shipped config's numbers. The fronts: each enemy pair's shared
+MCM's switch and Warfare mode unwind it, but never another mod's wrapper over it; wrapping again
+doesn't weigh twice; the census's log line and counters; the shipped config's numbers. The fronts:
+each enemy pair's shared
 levels, the biggest first; the upper hand at two thirds; news when a side newly takes it on a front
 that was there last census and is big enough, two a day, the biggest first, none from the first
 census after a load; an error there doesn't stop the steer. Your faction's footprint: squads hostile

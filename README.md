@@ -53,26 +53,35 @@ faction and head for one of your camps, or to surrender: a ceasefire of a few da
 turn on you again. Veterans fight to the end.
 
 **Earn their faction's favor.** A member who came from another faction brings a small perk of theirs
-while you're not at war with it, growing faster with each member from that faction (more for higher
-ranks) until a full settlement of them reaches the cap, and strongest near them, so a Rostok
-settlement of Duty men sways Rostok's traders and settlements all over the Zone pay: a discount on
-one kind of goods at their traders (Loners' food, Ecologists' medicine, Freedom's mutant meat,
-Duty's repair kits, Clear Sky's detectors), cheaper Military airlifts, mercs likelier to take your
-contract, outposts likelier to come over (Renegades), Bandit squads on your map, or Monolith, Sin
-and ISG radio chatter. Light on purpose: only when you buy, never when you sell, and nothing free;
-MCM's sliders set how far each can grow. Members from a faction also make your relations with it
-move more, for better or worse: do Duty a favor with Duty men in your ranks and it counts for more,
-and so does crossing them.
+while you're not at war with it:
 
-**Mind your footprint.** Members draw their enemies: squads of factions hostile to your faction, or
-to where your members came from, come to where your members are, from there and next door, more the
-bigger and nearer your faction. Stay small and light and you slip by; grow big in a busy place and
-your enemies answer like an immune response. A mix of members spreads that attention; twenty men
-from Duty bring Freedom down on you. Spread out to keep the peace, or gather to start a war. And
-mind whose ground it is: settling your people where another faction holds the land strains your
-relation with it day by day (unless they came from that faction, or it's your ally; only factions
-whose relations with yours can change, and your companions don't count), and a faction's stalker
-you kill on another faction's ground costs you its goodwill, unless the dead were its enemies.
+- Loners, Ecologists, Freedom, Duty and Clear Sky: a discount on one kind of goods at their traders
+  (food and drink, medicine, mutant meat, repair kits and tools, detectors and devices)
+- Military: cheaper airlifts
+- Mercenaries: mercs likelier to take your contract
+- Renegades: beaten outposts likelier to come over
+- Bandits: their squads on your map
+- Monolith, Sin and ISG: their radio chatter
+
+A perk grows faster with each member from that faction, more for higher ranks, until a full
+settlement of them reaches the cap. It's strongest near them: a Rostok settlement of Duty men sways
+Rostok's traders, and settlements all over the Zone pay. It's light on purpose: only when you buy,
+never when you sell, and nothing free. MCM's sliders set how far the perks can grow.
+
+Members from a faction also make your relations with it move more, for better or worse: do Duty a
+favor with Duty men in your ranks and it counts for more, and so does crossing them.
+
+**Mind your footprint.** Members draw their enemies. Squads hostile to your faction, or to the
+factions your members came from, come to where your members are, from that level and the ones next
+to it, and more of them the bigger your faction is there. Stay small and light and you slip by;
+grow big in a busy place and your enemies answer like an immune response. A mix of members spreads
+that attention; twenty men from Duty bring Freedom down on you. Spread out to keep the peace, or
+gather to start a war.
+
+Mind whose ground it is, too. Settling your people where another faction holds the land strains your
+relation with it day by day. Members who came from that faction and your companions don't count, and
+an ally, or a faction whose relation with yours never changes, doesn't mind. And a stalker you kill on
+another faction's ground costs you some of its goodwill, unless it's at war with the victim's faction.
 
 ### Coming next
 
@@ -81,10 +90,9 @@ you kill on another faction's ground costs you its goodwill, unless the dead wer
 
 ## Features
 
-**Your own faction** (0.3.0, first part). Today you're a loner tied to one faction and its
-alliances. In MCM you can found a faction of your own and name it. It's a real faction to the game:
-it starts with the friends and enemies of the faction you came from, you lead it from your old
-faction (keeping its traders and tasks; you can choose to join it instead), and your companions
+**Your own faction.** In MCM you can found a faction of your own and name it. It's a real faction to
+the game: it starts with the friends and enemies of the faction you came from, you lead it from your
+old faction (keeping its traders and tasks; you can choose to join it instead), and your companions
 join it. Disband it and everyone goes back to their old faction.
 
 **Your faction's patch.** Traders have patches sewn for the faction you lead: ask, and buy as many
@@ -113,36 +121,46 @@ patch, the page and Wearable Devices' bracer, with a tool that makes the files f
 
 ![Asking Sidorovich](media/sidorovich.jpg)
 
-**Settlers who earn their place** (0.5.0, with Homestead). While you lead a faction,
-each resident of your Homestead camps has a loyalty to it, 0 to 100. It starts at 30, plus 10 if
-they came from the faction you did and 10 if they were your companion, and 15 more or less if
-their faction is a friend or an enemy of yours. Once a game day it rises with living and working
-in the camp and the camp's comfort, and falls when your faction and theirs are enemies (veterans
-feel it more) or you're at war with two factions or more. A promotion, a weapon bought with their
-savings, a raid beaten off (more for its guards) and an expedition back raise it; a campmate
-killed lowers it. At 70 a resident asks to join: Accept or Decline on the Factions page, where
-the residents nearest to asking show too. Decline costs them 10 and three days before they ask
-again, and MCM can accept every request as it's made. A member fights for your faction, and
-under 30 goes back to their own and stays on as a resident. A Master at 100 after 14 days as a
-member is sworn for life: they never leave over loyalty, and each adds 1 a day to everyone else in
-their camp, up to 3. When a camp falls, or an unhappy camp lets one go, its sworn members stay in your faction, and each of the
-others stays at a roll of their loyalty: at 70, seven times in ten. Those who stay head for
-another of your camps with room, by way of a smart near it that no enemy of yours holds, and move
-in when they get there; a camp that turns them away sends them on to the next. With nowhere to
-go, the sworn wait in the Zone and look again each day, and the others go back to their own
-faction. Every number is in the `[loyalty]` section of `fotz_politics.ltx`.
+**Settlers who earn their place** (with Homestead). While you lead a faction, each resident of your
+Homestead camps has a loyalty to it, 0 to 100.
 
-**Outposts that give up** (0.5.0, with Homestead). Homestead's rival outposts each hold up to five
-fighters of one faction. Beat one that's at war with you, while you're there, and once it's down
-to 40% of the most it had (two of five, or the last one standing), its survivors roll once, by
-their average rank. They come over to your faction (30 in 100 for novices, 4 less a rank, 2 for
-legends), surrender (50 in 100 for novices, 7 less a rank, 1 for legends), or fight on.
-Defectors join you as settler members at loyalty 50 and head for a camp of yours with room, and
-the outpost is lost to their faction as if you'd wiped it out; with no faction of yours, or no
-room, they surrender instead. A surrender is a ceasefire with you and your companions for one
-to three game days, then they're hostile again; hitting one of them, even with a silent knife,
-ends it at once. Every
-number is in the `[outposts]` section of `fotz_politics.ltx`.
+- **It starts** at 30, plus 10 if they came from the faction you did and 10 if they were your
+  companion, and 15 more or less if their faction is a friend or an enemy of yours.
+- **Once a game day** it rises with living and working in the camp and the camp's comfort, and falls
+  when your faction and theirs are enemies (higher tiers feel it more), when you're at war with two
+  factions or more, or when the camp is miserable.
+- **Events** move it too: a promotion, a weapon bought with their savings, a raid beaten off (more for
+  its guards) and an expedition back raise it; a campmate killed lowers it.
+- **At 70** a resident asks to join: Accept or Decline on the Factions page, where the residents
+  nearest to asking show too. Decline costs them 10 and three days before they ask again. MCM can
+  accept every request as it's made.
+- **A member** fights for your faction. Under 30 they go back to their own and stay on as a resident.
+- **A Master at 100** after 14 days as a member is sworn for life: they never leave over loyalty, and
+  each adds 1 a day to everyone else in their camp, up to 3.
+- **When a camp falls,** its sworn members stay in your faction, and each of the others stays at a roll
+  of their loyalty: at 70, seven times in ten. Those who stay head for another of your camps with
+  room, by way of a smart near it that no enemy of yours holds, and move in when they get there; a camp
+  that turns them away sends them on to the next. With nowhere to go, the sworn wait in the Zone and
+  look again each day, and the others go back to their own faction. A sworn member an unhappy camp
+  lets go looks for another camp the same way.
+
+Every number is in the `[loyalty]` section of `fotz_politics.ltx`.
+
+**Outposts that give up** (with Homestead). Homestead's rival outposts each hold up to five fighters
+of one faction. Beat one that's at war with you, while you're there, and once it's down to 40% of
+the most it had (two of five, or the last one standing), its survivors roll once, by their average
+rank:
+
+- **They come over to your faction** (30 in 100 for novices, 4 less a rank, 2 for legends). They join
+  as settler members at loyalty 50 and head for a camp of yours with room, and the outpost is lost to
+  their faction as if you'd wiped it out. Without a faction of yours, "Residents can join" on, and
+  room in a camp, they surrender instead.
+- **They surrender** (50 in 100 for novices, 7 less a rank, 1 for legends): a ceasefire with you and
+  your companions for one to three game days, then they're hostile again. Hitting one of them, even
+  with a silent knife, ends it at once.
+- **They fight on.**
+
+Every number is in the `[outposts]` section of `fotz_politics.ltx`.
 
 **Politics.** Kills between two factions, ground one takes from the other, fronts where both are
 fighting, and a common enemy push each pair's relation. Once a game day the push moves it, within a
@@ -158,10 +176,12 @@ relations, Fluid Relations, Dynamic Faction Relations Customizer, or Warfare mod
 go next, ground held by an enemy weighs more where its faction outnumbers that enemy on the level,
 and less where it's outnumbered. It's only a bias in the game's own choice: nothing is ordered or
 spawned, and story squads, squads on a scripted errand, your companions and Homestead's garrisons
-are left alone. The Factions page says where the fighting is and who is winning, a level a
-line; a side that takes the upper hand on a front says so on your PDA; and the PDA map marks each
-fight with its two sides' names, red where it's your side's, amber elsewhere. Hover a marker for
-who is winning there and which factions there are hostile to you.
+are left alone.
+
+The Factions page says where the fighting is and who is winning, a level a line. A side that takes the
+upper hand on a front says so on your PDA (with PDA news on Everything). The PDA map marks each fight
+with its two sides' names, red where it's your side's, amber elsewhere: hover a marker for who is
+winning there and which factions there are hostile to you.
 
 **The Factions page.** Four subpages, each listing everything and scrolling when it runs long.
 Relations: your side (the faction you lead, or your own) and, in words, how each faction whose
@@ -182,30 +202,41 @@ works either way.
 
 ![The Factions tile in Mod App Creator's launcher](media/launcher.jpg)
 
-MCM, under Factions of the Zone: your faction (found or disband it, its name, whether you join it
-yourself, off unless you choose it, whether companions join, whether your residents can join, and
-whether their requests are accepted as they're made, off unless you choose it), whether beaten
-outposts can give up, faction perks and their caps, politics on or off, the territory steer, the fighting on the PDA map, PDA
-news (off, wars and truces, or everything), the census log, removing your faction's patches
-(before you remove the mod), the Factions page key, and, with Mod App Creator, the page's own PDA
-tab.
+**Options.** In MCM, under Factions of the Zone:
+
+- **Your faction:** found or disband it (off by default), its name, whether you join it yourself (off
+  by default), and whether companions join.
+- **With Homestead:** whether residents can join, whether their requests are accepted as they're made
+  (off by default), and whether beaten outposts can give up.
+- **Faction perks:** on or off, and a slider for each cap.
+- **Politics and territory:** politics, the territory steer, and sliders for how much your footprint
+  draws, how much settling on others' ground strains relations and what a kill there costs.
+- **What you see:** the fighting on the PDA map, and PDA news: off, wars, truces and alliances (the
+  default), or everything.
+- **The census log.**
+- **Two switches that act once:** Reset relations, and removing your faction's patches (before you
+  remove the mod).
+- **The Factions page's key** (unbound by default) and, with Mod App Creator, the page's own PDA tab
+  (off by default).
 
 **Your faction's name, your members' kills, and Homestead.** While you lead a faction, its name
 stands in for "Your faction" wherever the game names a faction from a script, the inventory's card
 among them. With G.A.M.M.A.'s NPC Loot Claim, a member's kill is yours to loot, as a companion's
 is. With Homestead 1.3.4 or later, Homestead takes your faction for yours: raids on your
 settlements come from its enemies, Homestead saves a member's old faction and never yours, and a
-member never moves on from your camp. TALKER, the AI dialogue mod, names your members' faction too,
-where before it stopped with an error on them.
+member never moves on from your camp. TALKER, the AI dialogue mod, names your members' faction too.
 
-**What it saves, and removing it.** Two keys in your save: each pair's change from where the game
-started it, and your faction's roster, with your residents' loyalty. No character in a save is ever in your faction: just before
-each save, everyone is put back in their old faction in the save itself, and gets your faction
-back as you play on. Anyone another mod put in your faction is saved in your old one too, and
-Homestead's camp records get your old faction in place of it. So removing the mod is safe: a save
-loads with every faction's relations as the game had them and everyone in their old faction. The one
-step first is for your faction's patches, which are items: a save that holds one can't load without
-the mod, so set MCM's "Remove your faction's patches" and save before you remove it.
+**What it saves, and removing it.** Three keys in your save: each pair's change from where the game
+started it, with the war log; your faction's roster, with your residents' loyalty; and the ceasefires
+with beaten outposts. No character in a save is ever in your faction: just before each save,
+everyone is put back in their old faction in the save itself, and gets your faction back as you play
+on. Anyone another mod put in your faction is saved in your old one too, and Homestead's camp records
+get your old faction in place of it.
+
+So removing the mod is safe: a save loads with every faction's relations as the game had them and
+everyone in their old faction. The one step first is for your faction's patches, which are items: a
+save that holds one can't load without the mod, so set MCM's "Remove your faction's patches" and save
+before you remove it.
 
 **Census.** Once a game day, and once after each load, it counts every faction's squads and
 fighters by tier, rank and level, which faction holds each smart terrain and which are contested,
@@ -240,10 +271,10 @@ that count for more. [docs/HOOKS.md](docs/HOOKS.md) has all of it.
 
 ## Install
 
-With Claude Code, see [INSTALL-WITH-CLAUDE.md](INSTALL-WITH-CLAUDE.md). By hand: put the
-`gamedata` folder in a new MO2 mod and enable it anywhere in the list. It ships only files of its
-own (`fotz_*`), so its position doesn't matter. Uninstall by disabling it, after taking your
-faction's patches out of the game (above).
+With Claude Code, see [INSTALL-WITH-CLAUDE.md](INSTALL-WITH-CLAUDE.md). By hand: put the `gamedata`
+folder in a new MO2 mod and enable it anywhere in the list. It ships only files of its own (each
+has `fotz` in its name), so its position doesn't matter. Uninstall by disabling it, after taking
+your faction's patches out of the game (above).
 
 It's in English, Russian and Brazilian Portuguese, and follows the game's language: Portuguese
 comes with GAMMA's Brazilian Portuguese pack.
@@ -252,21 +283,25 @@ comes with GAMMA's Brazilian Portuguese pack.
 
 - `_tools/build.py` writes the translated string tables, compiles every script under LuaJIT 2.0, runs
   the tests, and installs into an MO2 mods folder (`--check` only checks).
-- `_tools/test_census.py` runs the census against a made-up alife, `test_politics.py` runs the
-  politics engine through wars, truces, alliances, saves and stand-downs, `test_faction.py` runs
-  your faction through founding, saves (byte-level packets), loads, disguise and disbanding,
-  `test_tab.py` checks what the Factions page shows on top of the real politics engine and the
-  ways in, `test_territory.py` runs the territory steer against a stand-in for the game's target
-  scoring, `test_map.py` runs the fighting on the PDA map against a stand-in for its spots,
-  `test_patch.py` runs your faction's patch and the traders' dialog against a stand-in for the
-  actor and their talk, `test_loyalty.py` runs settler loyalty against a stand-in for Homestead's
-  camps, `test_bridges.py` runs your faction's name, members' kills, Homestead's hooks, Tagged
-  Patches and TALKER against stand-ins for the string table, the loot claim, Homestead, Tagged
-  Patches and TALKER,
-  `test_perks.py` runs the faction perks against stand-ins for the trade callback, Fair Fast Travel,
-  the paid companions, Milspec PDA and the radio, and `test_text.py` checks the translated
-  tables' build.
-- `_tools/mutants.py` runs each test against broken copies of what it tests (686 so far); every
+- The tests run each script under LuaJIT 2.0 against stand-ins for the game and the other mods:
+
+  | Test | What it runs |
+  |---|---|
+  | `test_census.py` | the census, against a made-up alife |
+  | `test_politics.py` | the politics engine: wars, truces, alliances, saves and stand-downs |
+  | `test_faction.py` | your faction: founding, saves (byte-level packets), loads, disguise and disbanding |
+  | `test_tab.py` | what the Factions page shows, on top of the real politics engine, and the ways in |
+  | `test_territory.py` | the territory steer, your footprint and what others' ground costs |
+  | `test_map.py` | the fighting on the PDA map |
+  | `test_patch.py` | your faction's patch and the traders' dialog |
+  | `test_loyalty.py` | settler loyalty, against Homestead's camps |
+  | `test_outposts.py` | beaten outposts, against Homestead's garrisons |
+  | `test_perks.py` | the faction perks |
+  | `test_bridges.py` | your faction's name, members' kills, Homestead's hooks, Tagged Patches and TALKER |
+  | `test_api.py` | the hooks for other mods |
+  | `test_text.py` | the translated tables' build |
+
+- `_tools/mutants.py` runs each test against broken copies of what it tests (691 so far); every
   one must fail.
 - `_tools/make_tile.py` and `_tools/make_art.py` draw the mod's own art: the launcher tile, the
   page's lines, your faction's placeholder patch, and the templates in `docs/custom-patch/`.

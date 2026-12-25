@@ -252,8 +252,9 @@ function nearness(a, b)
     return 1 / (1 + d / cfg.near_half)
 end
 
--- the perks on now: faction -> { names = the members who bring it, weight = their steps }; and
--- every living member's steps by the faction they came from, at war or not (steps_all)
+-- the perks on now: faction -> { names = the members who bring it, weight = their steps,
+-- near = the same, less the farther from you }; and every living member's steps by the faction they
+-- came from, at war or not (steps_all where you are, steps_total anywhere)
 function active()
     local now = time_global()
     if cache and now >= cache_at and now < cache_at + CACHE_MS then

@@ -7,11 +7,11 @@
 
 [politics]
 kill            = -12   ; per kill between two factions, times the victim's rank weight below
-player_kill     = 0.5   ; a kill by the player counts this much, for the player's own faction
+player_kill     = 0.5   ; a kill by the player counts this much, for the faction they lead, else their own
 ground          = -150  ; per smart terrain one faction took from the other since the day before
 front           = -40   ; per smart terrain where both are fighting today
 common_enemy    = 60    ; per day, for two factions at war with the same third
-recover         = 0.1   ; the share of a pair's change that fades each day, except at war or in an alliance
+recover         = 0.1   ; the share of a pair's change that fades each day, except in a war
 daily_budget    = 400   ; the most a pair's relation moves in one day; the rest waits
 pending_max     = 1500  ; the most change a pair can have waiting
 limit           = 4750  ; changed relations stay inside +-limit
@@ -110,7 +110,7 @@ many_wars       = 2     ; your faction at war with this many factions or more ..
 many_wars_add   = -2
 sworn_near      = 1     ; per sworn member living in the same camp (not themselves) ...
 sworn_near_max  = 3     ; ... up to this
-; events, when Factions next looks
+; events, as Homestead reports them or when Factions next looks
 promotion       = 10    ; a step up in Homestead's tiers (Skilled, Expert, Master)
 weapon          = 3     ; a weapon bought with their savings
 raid_beaten     = 6     ; a raid on their camp beaten off
